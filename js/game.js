@@ -85,6 +85,7 @@ function stepDust(dt) { for (const d of dust) { if (d.life <= 0) continue; d.lif
 function applyLang() {
   document.documentElement.lang = lang
   document.querySelectorAll('[data-t]').forEach(el => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v })
+  $('btnTitle').setAttribute('aria-label', lang === 'en' ? 'Title' : 'タイトルへ')
   $('btnMute').textContent = muted ? t('muteOff') : t('muteOn')
   if ($('loadText')) $('loadText').textContent = t('loading')
   $('hHomeL').textContent = t('hud').home; $('hM').textContent = t('hud').m; $('hClockL').textContent = t('hud').clock; $('hTreatL').textContent = t('hud').treats
@@ -108,7 +109,6 @@ $('btnLang').onclick = () => { lang = lang === 'ja' ? 'en' : 'ja'; try { localSt
 $('btnMute').onclick = () => { muted = !muted; Snd.setMute(muted); try { localStorage.setItem('bd_mute', muted ? '1' : '0') } catch (e) {} applyLang(); if (!muted) audioOn() }
 $('btnAgain').onclick = () => { audioOn(); sfx('click'); start() }
 $('btnTitle').onclick = () => { sfx('click'); toTitle() }
-$('btnSave').onclick = () => { const a = document.createElement('a'); a.download = 'big-dog-walk.png'; a.href = $('board').toDataURL('image/png'); a.click(); window.TM && TM.share('save') }
 $('btnPost').onclick = () => window.TM && TM.share('x')
 
 // ---------------------------------------------------------------- 世界を作る

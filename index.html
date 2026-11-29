@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@700&family=Mochiy+Pop+One&family=Yomogi&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
 </head>
 <body>
@@ -102,13 +102,12 @@
 
 <!-- 結果: 回覧板 -->
 <section id="result" class="screen hidden">
+  <button id="btnTitle" class="homeBtn" type="button" aria-label="タイトルへ"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
   <canvas id="board" width="720" height="960"></canvas>
   <div class="result-actions">
     <button id="btnAgain" class="go small" data-t="again"></button>
     <div class="row">
       <a id="btnPost" class="mini" target="_blank" rel="noopener" data-t="post"></a>
-      <button id="btnSave" class="mini" data-t="save"></button>
-      <button id="btnTitle" class="mini" data-t="toTitle"></button>
     </div>
   </div>
 </section>
@@ -141,7 +140,7 @@
 <script src="data.js?v=2"></script>
 <script src="sfx.js?v=3"></script>
 <script src="tm.js?v=2" data-game="big-dog-walk"></script>
-<script type="module" src="js/game.js?v=2"></script>
+<script type="module" src="js/game.js?v=3"></script>
 <script src="support.js?v=7" data-ja="犬のおやつ" data-en="a dog treat"></script>
 </body>
 </html>
