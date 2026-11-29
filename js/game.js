@@ -85,7 +85,7 @@ function stepDust(dt) { for (const d of dust) { if (d.life <= 0) continue; d.lif
 function applyLang() {
   document.documentElement.lang = lang
   document.querySelectorAll('[data-t]').forEach(el => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v })
-  $('btnTitle').setAttribute('aria-label', lang === 'en' ? 'Title' : 'タイトルへ')
+  $('btnTitle').setAttribute('aria-label', lang === 'en' ? 'Title' : 'タイトルへ'); $('btnPost').setAttribute('aria-label', lang === 'en' ? 'Post on X' : 'Xでポスト')
   $('btnMute').textContent = muted ? t('muteOff') : t('muteOn')
   if ($('loadText')) $('loadText').textContent = t('loading')
   $('hHomeL').textContent = t('hud').home; $('hM').textContent = t('hud').m; $('hClockL').textContent = t('hud').clock; $('hTreatL').textContent = t('hud').treats
