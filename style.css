@@ -128,7 +128,7 @@ html.inapp-x #board{max-height:calc(100svh - 250px - var(--inapp-bot,0px))}
 
 /* 2026-11-28 背の低い画面（X のアプリの中）で広告を出す時だけ横丁が html に tm-adlift を付ける。回覧板の絵を少し小さくして、ボタンの余白を詰める */
 html.tm-adlift #result{gap:6px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:calc(env(safe-area-inset-bottom) + var(--inapp-bot,0px) + 6px)}
-html.tm-adlift #board{max-height:calc(100svh - 384px)}
+html.tm-adlift #board{max-height:calc(100svh - 440px)}
 html.tm-adlift .result-actions{gap:6px}
 html.tm-adlift .result-actions .go.small{min-height:42px;font-size:18px}
 html.tm-adlift .result-actions .mini{min-height:32px}
