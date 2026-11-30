@@ -85,7 +85,7 @@ function stepDust(dt) { for (const d of dust) { if (d.life <= 0) continue; d.lif
 function applyLang() {
   document.documentElement.lang = lang
   document.querySelectorAll('[data-t]').forEach(el => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v })
-  $('btnTitle').setAttribute('aria-label', lang === 'en' ? 'Title' : 'タイトルへ'); $('btnPost').setAttribute('aria-label', lang === 'en' ? 'Post on X' : 'Xでポスト'); $('btnHow').setAttribute('aria-label', lang === 'en' ? 'How to play' : '遊び方')
+  $('btnPost').setAttribute('aria-label', lang === 'en' ? 'Post on X' : 'Xでポスト'); $('btnHow').setAttribute('aria-label', lang === 'en' ? 'How to play' : '遊び方')
   $('btnMute').textContent = muted ? t('muteOff') : t('muteOn')
   if ($('loadText')) $('loadText').textContent = t('loading')
   $('hHomeL').textContent = t('hud').home; $('hM').textContent = t('hud').m; $('hClockL').textContent = t('hud').clock; $('hTreatL').textContent = t('hud').treats
@@ -108,7 +108,6 @@ $('btnOk').onclick = () => { audioOn(); sfx('click'); start() }
 $('btnLang').onclick = () => { lang = lang === 'ja' ? 'en' : 'ja'; try { localStorage.setItem('bd_lang', lang) } catch (e) {} applyLang() }
 $('btnMute').onclick = () => { muted = !muted; Snd.setMute(muted); try { localStorage.setItem('bd_mute', muted ? '1' : '0') } catch (e) {} applyLang(); if (!muted) audioOn() }
 $('btnAgain').onclick = () => { audioOn(); sfx('click'); start() }
-$('btnTitle').onclick = () => { sfx('click'); toTitle() }
 $('btnPost').onclick = () => window.TM && TM.share('x')
 
 // ---------------------------------------------------------------- 世界を作る

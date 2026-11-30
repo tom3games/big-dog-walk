@@ -83,7 +83,6 @@
   <nav class="foot">
     <button id="btnLang" class="mini" data-t="lang"></button>
     <button id="btnMute" class="mini"></button>
-    <a class="mini" href="https://tom3games.github.io/" data-t="more"></a>
   </nav>
 </section>
 
@@ -101,7 +100,6 @@
 
 <!-- 結果: 回覧板 -->
 <section id="result" class="screen hidden">
-  <button id="btnTitle" class="homeBtn" type="button" aria-label="タイトルへ"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
   <canvas id="board" width="720" height="960"></canvas>
   <div class="result-actions agRow"><button id="btnAgain" class="go small" data-t="again"></button><a id="btnPost" class="xSq" target="_blank" rel="noopener" aria-label="Xでポスト"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></div>
 </section>
@@ -134,7 +132,7 @@
 <script src="data.js?v=2"></script>
 <script src="sfx.js?v=3"></script>
 <script src="tm.js?v=2" data-game="big-dog-walk"></script>
-<script type="module" src="js/game.js?v=5"></script>
+<script type="module" src="js/game.js?v=6"></script>
 <script src="support.js?v=7" data-ja="犬のおやつ" data-en="a dog treat"></script>
 <script>(function(){var g=document.querySelector('.agRow');if(!g)return;var a=g.firstElementChild,x=g.lastElementChild;function f(){var h=a.offsetHeight;if(h>8)x.style.width=h+'px'}if(window.ResizeObserver)new ResizeObserver(f).observe(a);f()})()</script>
 <script>(function(){var a=document.getElementById('btnStart'),x=document.getElementById('btnHow');if(!a||!x)return;function f(){var h=Math.min(Math.max(a.offsetHeight,44),60);if(a.offsetHeight>8){x.style.width=h+'px';x.style.height=h+'px'}}if(window.ResizeObserver)new ResizeObserver(f).observe(a);f()})()</script>
