@@ -208,7 +208,7 @@ await t('音: 鳴き声・ぶつかる音・おやつ・環境音の呼び出し
   expect(r.bark > 0 && (r.splash > 0 || r.thud > 0) && r.pop > 0 && r['loop:amb'] > 0, r); return { bark: r.bark, splash: r.splash, pop: r.pop, amb: r['loop:amb'] }
 })
 await t('英語に切り替えると英語の文言になる', async () => {
-  await p.evaluate(() => document.getElementById('btnTitle').click())
+  await p.evaluate(() => document.getElementById('btnTitle')?.click())
   await p.click('#btnLang'); await p.click('#langMenu [data-l="en"]')
   const r = await p.evaluate(() => ({ h1: document.querySelector('#title h1').textContent, start: document.querySelector('#btnStart').textContent }))
   await p.click('#btnLang'); await p.click('#langMenu [data-l="ja"]')
