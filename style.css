@@ -30,7 +30,7 @@ button,canvas{touch-action:manipulation}
 .go.small{min-height:50px;font-size:19px;padding:0 26px}
 .go .grip{width:34px;height:22px;flex:none}
 .text-btn{background:rgba(251,247,238,.88);border:0;border-radius:3px;font-size:16px;padding:8px 14px;margin-top:4px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:#2a2520}
-.mini{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:0;border-radius:1px;background:#fff3a8;color:#2a2520;font-family:"Yomogi",sans-serif;font-size:15px;text-decoration:none;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25);rotate:-1.5deg}
+.mini{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:0;border-radius:1px;background:#fff3a8;color:#2a2520;font-family:"Yomogi","Gaegu",sans-serif;font-size:15px;text-decoration:none;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25);rotate:-1.5deg}
 .homeBtn{position:absolute;left:max(10px,env(safe-area-inset-left));top:max(10px,calc(env(safe-area-inset-top) + 4px));z-index:3;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:1px;background:#fff3a8;color:#2a2520;rotate:-2deg;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.4)}
 .mini:nth-child(2){rotate:1.2deg;background:#ffd9c2}.mini:nth-child(3){rotate:-.6deg;background:#d8ecc6}
 
@@ -78,7 +78,7 @@ button,canvas{touch-action:manipulation}
 .bang span{margin-top:-6px;padding:1px 8px;background:var(--ink);color:#fff;border-radius:3px;font-size:14px;white-space:nowrap}
 @keyframes bang{from{scale:.2}to{scale:1}}
 @keyframes wob{from{rotate:-6deg}to{rotate:6deg}}
-.telop{pointer-events:none;position:absolute;left:12px;right:12px;top:30%;text-align:center;font-family:"Mochiy Pop One","BIZ UDPGothic",sans-serif;font-size:clamp(23px,7.2vw,34px);color:#fff36b;-webkit-text-stroke:6px #1d1410;paint-order:stroke fill;letter-spacing:.02em;line-height:1.2;opacity:0;transform:scale(.6);transition:opacity .12s,transform .16s ease-out}
+.telop{pointer-events:none;position:absolute;left:12px;right:12px;top:30%;text-align:center;font-family:"Mochiy Pop One","Do Hyeon","BIZ UDPGothic",sans-serif;font-size:clamp(23px,7.2vw,34px);color:#fff36b;-webkit-text-stroke:6px #1d1410;paint-order:stroke fill;letter-spacing:.02em;line-height:1.2;opacity:0;transform:scale(.6);transition:opacity .12s,transform .16s ease-out}
 .telop.on{opacity:1;transform:scale(1)}
 .telop.red{color:#ff6a5a}
 .hint{pointer-events:none;position:absolute;left:50%;bottom:max(18%,120px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -96,7 +96,7 @@ button,canvas{touch-action:manipulation}
 .bow{pointer-events:none;position:absolute;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + var(--inapp-bot,0px));transform:translateX(-50%);width:min(280px,80vw);background:var(--paper);border:2px solid var(--ink);border-radius:4px;padding:8px 12px 6px;display:flex;flex-direction:column;align-items:center;box-shadow:0 6px 0 rgba(0,0,0,.2)}
 .bow-who{font-size:15px;text-align:center;line-height:1.35}
 .bow svg{width:100%;height:auto;max-height:17svh}
-.bow-grade{min-height:24px;font-family:"Mochiy Pop One",sans-serif;font-size:19px;color:var(--red)}
+.bow-grade{min-height:24px;font-family:"Mochiy Pop One","Do Hyeon",sans-serif;font-size:19px;color:var(--red)}
 
 /* ---------- 結果: 回覧板 */
 #result{background:rgba(40,28,18,.55);justify-content:center;gap:10px}
@@ -117,8 +117,8 @@ html.inapp-x #board{max-height:calc(100svh - 250px - var(--inapp-bot,0px))}
 .treat svg{width:30px;height:12px}
 .treat b{font-size:16px;font-variant-numeric:tabular-nums}
 .near{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
-.near b{font-family:"Mochiy Pop One","BIZ UDPGothic",sans-serif;font-size:clamp(28px,9vw,40px);color:#fff;-webkit-text-stroke:6px #1d4f9c;paint-order:stroke fill;white-space:nowrap;letter-spacing:.04em}
-.near span{margin-top:-2px;font-family:"Mochiy Pop One",sans-serif;font-size:17px;color:#ffe36b;-webkit-text-stroke:4px #1d1410;paint-order:stroke fill}
+.near b{font-family:"Mochiy Pop One","Do Hyeon","BIZ UDPGothic",sans-serif;font-size:clamp(28px,9vw,40px);color:#fff;-webkit-text-stroke:6px #1d4f9c;paint-order:stroke fill;white-space:nowrap;letter-spacing:.04em}
+.near span{margin-top:-2px;font-family:"Mochiy Pop One","Do Hyeon",sans-serif;font-size:17px;color:#ffe36b;-webkit-text-stroke:4px #1d1410;paint-order:stroke fill}
 .near.pop{animation:nearPop .9s ease-out forwards}
 @keyframes nearPop{0%{opacity:0;scale:.5}15%{opacity:1;scale:1.12}30%{scale:1}75%{opacity:1}100%{opacity:0;translate:0 -18px}}
 .hint.up .finger{animation:upf 1s ease-in-out infinite}
@@ -146,3 +146,5 @@ html.tm-adlift .result-actions .mini{min-height:32px}
 
 /* 背の低い画面: スタート画面の広告の上下の余白を詰める（広告の枠 #tmStartAd は横丁が足す） */
 @media (max-height:720px){#tmStartAd{margin-top:26px!important;margin-bottom:12px!important}}
+/* 韓国語: 日本語のフォントにハングルが無いので、韓国語のフォントを先に（2026-12-02） */
+:lang(ko) body{font-family:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}

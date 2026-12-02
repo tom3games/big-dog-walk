@@ -20,13 +20,16 @@ function skyTex() {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t
 }
 // 文字の板（表札・住所表示・看板）
+// 韓国語で開いた時は町の看板も韓国語（2026-12-02。町は一度だけ作るので、開いた時の言語で決まる）
+const KO_PLATE = { '止まれ': '멈춤', '通学路': '통학로', 'ムギ': '무기', '生コン': '레미콘', '注意': '주의', '清掃車': '청소차', '工事中': '공사 중', 'ご迷惑を': '불편을 드려', 'おかけします': '죄송합니다', 'ムギ町': '무기동', '石': '군', '焼': '고', 'き': '구', '芋': '마', 'FINISH  ゴール': 'FINISH  골인', 'ムギ町 市民マラソン': '무기동 시민 마라톤' }
 export function textPlate(lines, o = {}) {
+  if (window.__bdLang === 'ko') lines = lines.map(l => KO_PLATE[l] ?? String(l).replace(/^(\d+)丁目$/, '$1가'))
   const W = o.w ?? 256, H = o.h ?? 128, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d')
   x.fillStyle = o.bg ?? '#1f4f9a'; x.fillRect(0, 0, W, H)
   if (o.border) { x.strokeStyle = o.border; x.lineWidth = 8; x.strokeRect(6, 6, W - 12, H - 12) }
   x.fillStyle = o.fg ?? '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'
   const n = lines.length
-  lines.forEach((l, i) => { x.font = `${o.weight ?? 700} ${o.size ?? 40}px "BIZ UDPGothic", "Hiragino Sans", sans-serif`; x.fillText(l, W / 2, H * (i + 0.5) / n + (o.dy ?? 0)) })
+  lines.forEach((l, i) => { x.font = `${o.weight ?? 700} ${o.size ?? 40}px "BIZ UDPGothic", "Hiragino Sans", "Gothic A1", "Apple SD Gothic Neo", sans-serif`; x.fillText(l, W / 2, H * (i + 0.5) / n + (o.dy ?? 0)) })
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
   return new THREE.MeshStandardMaterial({ map: t, roughness: 0.6, transparent: !!o.transparent })
 }
